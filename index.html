@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>「名店の継承者」公式便利ツール集</title>
+  <style>
+    :root {
+      --primary: #4a151b;
+      --primary-dark: #2d0b0f;
+      --primary-light: #fdf6ec;
+      --accent: #c58f2a;
+      --accent-dark: #9a6c18;
+      --bg: #faf6f0;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #4b5563;
+      --border: #dfd3c3;
+      --ok-bg: #ecfdf5;
+      --ok-border: #10b981;
+      --ok-text: #065f46;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --ng-bg: #fef2f2;
+      --ng-border: #ef4444;
+      --ng-text: #991b1b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+      color: #ffffff;
+      padding: 24px 16px;
+      border-bottom: 4px solid var(--accent);
+      text-align: center;
+    }
+
+    header .eyebrow {
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: #f3d9a4;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.48rem;
+      letter-spacing: 0.03em;
+    }
+
+    header p {
+      margin: 6px 0 0;
+      font-size: 0.94rem;
+      color: #f7ead7;
+    }
+
+    .link-bar {
+      background: var(--primary-light);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    .link-bar a {
+      color: var(--primary);
+      font-weight: 700;
+      margin: 0 10px;
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: 22px auto 64px;
+      padding: 0 16px;
+    }
+
+    .tabs-nav {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      background: var(--primary-light);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 6px rgba(74, 21, 27, 0.05);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 1.22rem;
+      color: var(--primary);
+      border-left: 5px solid var(--accent);
+      padding-left: 12px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      color: var(--primary);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field label {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: var(--primary);
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 10px 12px;
+      border: 2px solid #c5b6a4;
+      border-radius: 8px;
+      background: #ffffff;
+      color: var(--text);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+    }
+
+    .btn {
+      display: inline-block;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 8px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary { background: var(--primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-gold { background: var(--accent); color: #ffffff; }
+    .btn-gold:hover { background: var(--accent-dark); }
+    .btn-secondary { background: #ffffff; color: var(--primary); border-color: var(--primary); }
+    .btn-secondary:hover { background: var(--primary-light); }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .status-box {
+      border-radius: 10px;
+      padding: 16px 18px;
+      border: 2px solid var(--border);
+      background: var(--primary-light);
+      margin-top: 14px;
+    }
+
+    .status-ok { background: var(--ok-bg); border-color: var(--ok-border); color: var(--ok-text); }
+    .status-warn { background: var(--warn-bg); border-color: var(--warn-border); color: var(--warn-text); }
+    .status-ng { background: var(--ng-bg); border-color: var(--ng-border); color: var(--ng-text); }
+
+    .danger-banner {
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-left-width: 8px;
+      border-radius: 10px;
+      padding: 14px 18px;
+      color: #7f1d1d;
+      margin-bottom: 18px;
+    }
+
+    .danger-banner strong {
+      color: #991b1b;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+
+    .kpi-card {
+      background: #fffdf9;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .kpi-val {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 2px;
+    }
+
+    .list-clean {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .list-clean li {
+      margin-bottom: 6px;
+    }
+
+    .timer-display {
+      font-size: 3.1rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+      text-align: center;
+      padding: 16px;
+      background: var(--primary-light);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      margin: 12px 0;
+    }
+
+    .step-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .step-btn {
+      font-family: inherit;
+      text-align: left;
+      padding: 10px 14px;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    .step-btn.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      font-weight: 700;
+    }
+
+    .bar-row {
+      margin-bottom: 12px;
+    }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 16px;
+      background: #efe7dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #ffffff;
+    }
+
+    .item-card h4 {
+      margin: 6px 0 6px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      margin-right: 6px;
+      margin-bottom: 4px;
+    }
+
+    .tag.gold {
+      background: #fef3c7;
+      border-color: var(--accent);
+      color: #78350f;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fffdf9;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      flex-shrink: 0;
+    }
+
+    .check-row.done {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding: 20px 16px 40px;
+      border-top: 1px solid var(--border);
+      background: #f3ece2;
+    }
+
+    @media (max-width: 600px) {
+      .timer-display { font-size: 2.3rem; }
+      header h1 { font-size: 1.24rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">Certified Master of Culinary Replication</div>
+    <h1>「名店の継承者」公式便利ツール集</h1>
+    <p>塩分0.8%・名店黄金比スケーラー ／ 温度臨界点・安全調理タイマー ／ 失敗診断・火力鍋チェッカー ／ 14レシピ図鑑</p>
+  </header>
+
+  <nav class="link-bar" aria-label="関連リンク">
+    <a href="https://susumu53.github.io/meiten-keishosha-exam/" target="_blank" rel="noopener">3級・2級・1級 オンライン認定試験（無料・PDF認定証）を受ける ↗</a>
+  </nav>
+
+  <main>
+    <div class="tabs-nav" role="tablist">
+      <button type="button" class="tab-btn active" data-tab="tab-ratio">1. 黄金比＆塩分0.8%計算機</button>
+      <button type="button" class="tab-btn" data-tab="tab-temp">2. 温度臨界点＆名店タイマー</button>
+      <button type="button" class="tab-btn" data-tab="tab-diag">3. 5大失敗診断＆火力・鍋</button>
+      <button type="button" class="tab-btn" data-tab="tab-recipes">4. 14レシピ図鑑＆実技記録</button>
+    </div>
+
+    <!-- タブ1：黄金比＆塩分0.8%計算機 -->
+    <section id="tab-ratio" class="tab-panel active">
+      <div class="card">
+        <h2>塩分0.8% 黄金則計算機（総重量換算）</h2>
+        <p class="muted">水島弘史氏のロジカルクッキング基準「食べるときの総重量に対して0.8%」（減塩・自動調理鍋目安は0.6%）から必要な塩分量を自動算出します。</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="salt-weight">食材＋水分の完成総重量（g）</label>
+            <input type="number" id="salt-weight" min="10" max="10000" step="10" value="500">
+          </div>
+          <div class="field">
+            <label for="salt-rate">目標塩分濃度（%）</label>
+            <select id="salt-rate">
+              <option value="0.8">0.8%（標準・ロジカルクッキング黄金比）</option>
+              <option value="0.6">0.6%（減塩・自動調理鍋推奨目安）</option>
+              <option value="1.5">1.5%（ラーメン・汁物あっさり寄り）</option>
+              <option value="2.0">2.0%（家二郎・つけ汁標準）</option>
+              <option value="2.5">2.5%（濃厚ラーメン・つけ麺上限目安）</option>
+            </select>
+          </div>
+        </div>
+        <div class="kpi-grid" id="salt-kpis"></div>
+        <p class="muted" style="margin: 0;">※換算目安：濃口醤油＝塩分約16%、薄口醤油＝約18%、味噌＝約12%として計算しています（商品により異なるため0.1gスケールと成分表示もあわせてご確認ください）。</p>
+      </div>
+
+      <div class="card">
+        <h2>名店黄金比スケーラー</h2>
+        <p class="muted">名店レシピの基準配合を、作りたい分量に合わせて0.1g・1ml単位で拡大・縮小します。</p>
+        <div class="form-grid">
+          <div class="field">
+            <label for="scaler-recipe">レシピを選択</label>
+            <select id="scaler-recipe">
+              <option value="tamahide">① 玉ひで「割下」（みりん：醤油：水/昆布だし＝2：1：2）</option>
+              <option value="jiro">② 家二郎「カエシ」（醤油：みりん風調味料＋味の素）</option>
+              <option value="eric_curry">③ エリックサウス「20分チキンカレー」（辛さ3段階対応）</option>
+              <option value="eric_masala">④ 稲田流「自家製ガラムマサラ」（基準40g）</option>
+              <option value="okura">⑤ オークラ東京「フレンチトースト卵液」（基準4人前）</option>
+            </select>
+          </div>
+          <div class="field" id="scaler-amount-wrap">
+            <label for="scaler-factor" id="scaler-factor-label">分量倍率 / 作成量</label>
+            <input type="number" id="scaler-factor" min="0.5" max="2000" step="0.5" value="1">
+          </div>
+          <div class="field" id="scaler-sub-wrap" style="display:none;">
+            <label for="scaler-sub" id="scaler-sub-label">オプション設定</label>
+            <select id="scaler-sub"></select>
+          </div>
+        </div>
+        <div id="scaler-output" class="status-box"></div>
+      </div>
+    </section>
+
+    <!-- タブ2：温度臨界点マップ＆名店調理タイマー -->
+    <section id="tab-temp" class="tab-panel">
+      <div class="danger-banner" role="alert">
+        <strong>【絶対厳守】家庭用圧力鍋での揚げ物は禁止です！</strong><br>
+        消費生活用製品安全法・メーカー取扱説明書により、ガス式・電気式を問わず家庭用圧力鍋での揚げ物は厳禁です。家庭用圧力鍋は120℃前後の水蒸気調理専用設計であり、200〜300℃に達する油を密閉加熱するとゴム・シリコン製パッキンが溶解変形し、水蒸気爆発・火災・重度火傷を引き起こします。KFC風は下の「安全3段階揚げ＋140℃オーブン」をご利用ください。
+      </div>
+
+      <div class="card">
+        <h2>温度の臨界点マップ（50℃〜235℃ インタラクティブ早見表）</h2>
+        <p class="muted">スライダーまたはクイックボタンで温度帯を選ぶと、肉タンパク質・殺菌基準・コラーゲン・焼き色・スパイス揮発の科学判定を表示します。</p>
+        <div class="pill-row" id="temp-presets">
+          <button type="button" class="pill-btn" data-temp="58">58℃ ローストビーフ</button>
+          <button type="button" class="pill-btn active" data-temp="63">63℃ 低温殺菌ライン</button>
+          <button type="button" class="pill-btn" data-temp="68">68℃ アクチン離水帯</button>
+          <button type="button" class="pill-btn" data-temp="75">75℃ 挽き肉・豚肉必須</button>
+          <button type="button" class="pill-btn" data-temp="119">119℃ 圧力鍋ゼラチン化</button>
+          <button type="button" class="pill-btn" data-temp="110">110℃ パウダースパイス</button>
+          <button type="button" class="pill-btn" data-temp="150">150℃ メイラード/テンパリング</button>
+          <button type="button" class="pill-btn" data-temp="165">165℃ カラメル化境界</button>
+          <button type="button" class="pill-btn" data-temp="190">190℃ 香り飛散・焦げ危険</button>
+        </div>
+        <div class="field">
+          <label for="temp-slider">確認したい温度：<strong id="temp-slider-val">63 ℃</strong></label>
+          <input type="range" id="temp-slider" min="45" max="240" step="1" value="63">
+        </div>
+        <div id="temp-map-output" class="status-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>名店再現 調理タイマー（Web Audioアラーム付き）</h2>
+        <p class="muted">工程ごとの標準時間と設定温度をワンクリックで呼び出せます。時間終了時に電子音が鳴ります。</p>
+        <div class="pill-row" id="timer-recipe-pills">
+          <button type="button" class="pill-btn active" data-recipe="chahan">町中華チャーハン（2分）</button>
+          <button type="button" class="pill-btn" data-recipe="tamahide">玉ひで親子丼（蒸らし）</button>
+          <button type="button" class="pill-btn" data-recipe="sanpi">賛否両論 照り焼き（4工程）</button>
+          <button type="button" class="pill-btn" data-recipe="kfc">KFC風 安全3段階揚げ＋オーブン</button>
+          <button type="button" class="pill-btn" data-recipe="cheesecake">Mr. CHEESECAKE（2段階焼成）</button>
+          <button type="button" class="pill-btn" data-recipe="safety">衛生殺菌タイマー（63℃/75℃）</button>
+        </div>
+        <div id="timer-steps-list" class="step-list"></div>
+        <div class="timer-display" id="timer-display">02:00</div>
+        <div style="text-align:center; margin-bottom:10px;">
+          <strong id="timer-step-title"></strong><br>
+          <span class="muted" id="timer-step-meta"></span>
+        </div>
+        <div class="btn-row" style="justify-content:center;">
+          <button type="button" id="timer-start-btn" class="btn btn-primary">スタート</button>
+          <button type="button" id="timer-pause-btn" class="btn btn-secondary">一時停止</button>
+          <button type="button" id="timer-reset-btn" class="btn btn-gold">この工程をリセット</button>
+        </div>
+        <p class="muted" id="timer-note" style="margin-top:12px;"></p>
+      </div>
+    </section>
+
+    <!-- タブ3：5大失敗トラブル診断＆火力・鍋素材チェッカー -->
+    <section id="tab-diag" class="tab-panel">
+      <div class="card">
+        <h2>家庭再現 5大失敗トラブル診断</h2>
+        <p class="muted">うまくいかなかった症状を選ぶと、物理・化学的な原因と即効リカバリー策を表示します。</p>
+        <div class="field">
+          <label for="diag-select">症状を選択してください</label>
+          <select id="diag-select">
+            <option value="f1">失敗1：炒め物が水っぽく、野菜がシナシナになる</option>
+            <option value="f2">失敗2：チャーハンがべちゃつき、団子状の塊になる</option>
+            <option value="f3">失敗3：スパイスや醤油・ネギの香りが弱くボヤける</option>
+            <option value="f4">失敗4：照り焼きのタレが肉に絡まず分離・弾かれる</option>
+            <option value="f5">失敗5：煮込み肉が硬くパサつき、筋が残る</option>
+            <option value="f6">補足①：KFC風の衣がザラつき、味にムラがある</option>
+            <option value="f7">補足②：家二郎やドリアが「それっぽく」ならない</option>
+          </select>
+        </div>
+        <div id="diag-output" class="status-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>コンロ火力格差チェッカー（家庭 vs 業務用中華レンジ）</h2>
+        <p class="muted">ご自宅のコンロ種別を選ぶと、業務用中華レンジ（標準23.3〜34.9kW / 最大46.5kW）との火力倍率と家庭克服ルールを表示します。</p>
+        <div class="field" style="margin-bottom:16px;">
+          <label for="stove-select">ご自宅のコンロバーナー出力</label>
+          <select id="stove-select">
+            <option value="2.96">家庭用・据え置き標準バーナー（約2.95〜2.97kW / 約2,540〜2,550kcal/h）</option>
+            <option value="4.20">家庭用・据え置き強火力バーナー（約4.20kW / 約3,610kcal/h）</option>
+            <option value="4.65">家庭用強火力モデル：リンナイ Vamo.（左右各4.65kW / 約4,000kcal/h）</option>
+            <option value="5.25">家庭用ビルトイン最大級：リンナイ グリレ（5.25kW / 約4,510kcal/h）</option>
+          </select>
+        </div>
+        <div id="stove-output"></div>
+      </div>
+
+      <div class="card">
+        <h2>鍋・フライパン4素材の熱特性比較（100℃の熱伝導率比）</h2>
+        <p class="muted">ステンレス鋼（SUS304）の100℃における熱伝導率を「1」とした比較です。</p>
+        <div id="pan-bars"></div>
+        <div class="cards-grid" id="pan-cards"></div>
+      </div>
+    </section>
+
+    <!-- タブ4：名店14レシピ図鑑＆実技課題チェックリスト -->
+    <section id="tab-recipes" class="tab-panel">
+      <div class="card">
+        <h2>名店公式9選 ＋ チェーン検証5選（全14レシピ図鑑）</h2>
+        <div class="form-grid">
+          <div class="field">
+            <label for="recipe-filter">カテゴリ・種別フィルタ</label>
+            <select id="recipe-filter">
+              <option value="all">すべて表示（全14品）</option>
+              <option value="official">公式公開レシピのみ（9品）</option>
+              <option value="chain">人気チェーン検証レシピのみ（5品）</option>
+              <option value="starter">推奨入門3メニュー</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="recipe-search">キーワード検索（店名・食材・ポイント）</label>
+            <input type="text" id="recipe-search" placeholder="例：みりん、ミキサー、24時間、白ワイン...">
+          </div>
+        </div>
+        <div class="cards-grid" id="recipes-grid"></div>
+      </div>
+
+      <div class="card">
+        <h2>等級別・実技課題 ＆ 入門3メニュー達成チェックリスト</h2>
+        <p class="muted">ご自宅での実践記録としてご活用ください（チェック状態はこのブラウザに自動保存されます）。</p>
+        <div id="checklist-container"></div>
+        <div class="btn-row">
+          <button type="button" id="reset-checklist-btn" class="btn btn-secondary">達成記録をリセット</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    本ツール集は民間認定講座「名店の継承者」（名店再現料理研究機構）の学習・調理支援用ツールです。<br>
+    調理時は中心温度計による加熱殺菌基準（低温63℃・30分以上／一般・挽き肉・豚肉75℃・1分以上）と器具の安全規定を必ずお守りください。
+  </footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // === タブ切り替え ===
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach((p) => p.classList.remove('active'));
+        btn.classList.add('active');
+        $(btn.dataset.tab).classList.add('active');
+      });
+    });
+
+    // === タブ1：塩分0.8%計算機 ===
+    function updateSaltCalc() {
+      const weight = Math.max(0, Number($('salt-weight').value) || 0);
+      const rate = Number($('salt-rate').value) || 0.8;
+      const saltG = weight * (rate / 100);
+      const koikuchiG = saltG / 0.16;
+      const usukuchiG = saltG / 0.18;
+      const misoG = saltG / 0.12;
+
+      const kpis = [
+        { label: `必要食塩量（${rate}%）`, val: `${saltG.toFixed(1)} g` },
+        { label: '濃口醤油のみで換算（約16%）', val: `${koikuchiG.toFixed(1)} g` },
+        { label: '薄口醤油のみで換算（約18%）', val: `${usukuchiG.toFixed(1)} g` },
+        { label: '味噌のみで換算（約12%）', val: `${misoG.toFixed(1)} g` }
+      ];
+
+      const grid = $('salt-kpis');
+      grid.innerHTML = '';
+      kpis.forEach((k) => {
+        const card = document.createElement('div');
+        card.className = 'kpi-card';
+        card.innerHTML = `<div class="kpi-label">${k.label}</div><div class="kpi-val">${k.val}</div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    $('salt-weight').addEventListener('input', updateSaltCalc);
+    $('salt-rate').addEventListener('change', updateSaltCalc);
+    updateSaltCalc();
+
+    // === タブ1：名店黄金比スケーラー ===
+    function setupScalerOptions() {
+      const key = $('scaler-recipe').value;
+      const subWrap = $('scaler-sub-wrap');
+      const subSel = $('scaler-sub');
+      const factorLabel = $('scaler-factor-label');
+      const factorInput = $('scaler-factor');
+
+      subSel.innerHTML = '';
+      if (key === 'tamahide') {
+        subWrap.style.display = 'flex';
+        $('scaler-sub-label').textContent = '水分（割り方）';
+        subSel.innerHTML = '<option value="water">水（基本版）</option><option value="kombu">昆布だし汁（別公開版）</option>';
+        factorLabel.textContent = '作りたい割下の総量（ml／基準500ml）';
+        factorInput.step = '50';
+        factorInput.value = '500';
+      } else if (key === 'jiro') {
+        subWrap.style.display = 'flex';
+        $('scaler-sub-label').textContent = 'カエシ比率タイプ';
+        subSel.innerHTML = '<option value="3_1">標準 3：1（醤油300：みりん風100：味の素大3）</option><option value="4_1">キレ重視 4：1（醤油400：みりん風100）</option><option value="5_2">甘め 5：2（醤油250：みりん風100）</option>';
+        factorLabel.textContent = '倍率（1倍＝基準量）';
+        factorInput.step = '0.5';
+        factorInput.value = '1';
+      } else if (key === 'eric_curry') {
+        subWrap.style.display = 'flex';
+        $('scaler-sub-label').textContent = '辛さ設定（公式調整法）';
+        subSel.innerHTML = '<option value="hot">辛口（基本公式：カイエン100%）</option><option value="mid">中辛（カイエン半量をパプリカへ置換）</option><option value="mild">マイルド（カイエン全量をパプリカへ置換）</option>';
+        factorLabel.textContent = '食数（2食分＝基準1倍 → 2を入力）';
+        factorInput.step = '1';
+        factorInput.value = '2';
+      } else if (key === 'eric_masala') {
+        subWrap.style.display = 'none';
+        factorLabel.textContent = '作りたい総量（g／基準40g）';
+        factorInput.step = '10';
+        factorInput.value = '40';
+      } else if (key === 'okura') {
+        subWrap.style.display = 'none';
+        factorLabel.textContent = '人数（人前／基準4人前）';
+        factorInput.step = '1';
+        factorInput.value = '4';
+      }
+      renderScaler();
+    }
+
+    function renderScaler() {
+      const key = $('scaler-recipe').value;
+      const val = Math.max(0.1, Number($('scaler-factor').value) || 1);
+      const sub = $('scaler-sub').value;
+      const out = $('scaler-output');
+      let html = '';
+
+      if (key === 'tamahide') {
+        const unit = val / 5;
+        const mirin = (unit * 2).toFixed(0);
+        const soy = (unit * 1).toFixed(0);
+        const liquid = (unit * 2).toFixed(0);
+        const liqName = sub === 'kombu' ? '昆布だし汁' : '水';
+        html = `<strong>玉ひで 割下（総量 ${val}ml ／ 黄金比 2：1：2）</strong>
+          <ul class="list-clean">
+            <li>本みりん：<strong>${mirin} ml</strong>（料理誌版比率なら賽本 ${(mirin * 0.75).toFixed(0)}ml ＋ 丸もち ${(mirin * 0.25).toFixed(0)}ml）</li>
+            <li>醤油（本膳など）：<strong>${soy} ml</strong></li>
+            <li>${liqName}：<strong>${liquid} ml</strong></li>
+          </ul>
+          <p class="muted" style="margin:8px 0 0;">※1人前使用量は割下80mlが目安です（${(val / 80).toFixed(1)}人前分）。砂糖は使用しません。</p>`;
+      } else if (key === 'jiro') {
+        let soy = 300, mirin = 100;
+        if (sub === '4_1') { soy = 400; mirin = 100; }
+        if (sub === '5_2') { soy = 250; mirin = 100; }
+        const s = (soy * val).toFixed(0);
+        const m = (mirin * val).toFixed(0);
+        const aj = (3 * val).toFixed(1);
+        html = `<strong>家二郎 カエシ（${val}倍 ／ みりん風調味料必須）</strong>
+          <ul class="list-clean">
+            <li>安価な濃口醤油：<strong>${s} cc</strong></li>
+            <li>みりん風調味料（本みりん不可）：<strong>${m} cc</strong></li>
+            <li>味の素（グルエース代替）：<strong>大さじ ${aj}</strong></li>
+          </ul>
+          <p class="muted" style="margin:8px 0 0;">※みりん風調味料を沸騰煮切り後、醤油と味の素を合わせます。スープ1杯（500ml）の塩分濃度目安は1.5〜2.5%です。</p>`;
+      } else if (key === 'eric_curry') {
+        const mult = val / 2;
+        const cay = sub === 'hot' ? 1 * mult : sub === 'mid' ? 0.5 * mult : 0;
+        const pap = sub === 'hot' ? 0 : sub === 'mid' ? 0.5 * mult : 1 * mult;
+        html = `<strong>エリックサウス 20分チキンカレー（${val}食分）</strong>
+          <ul class="list-clean">
+            <li>鶏もも肉（皮なし一口大）：<strong>${(160 * mult).toFixed(0)} g</strong></li>
+            <li>塩（総重量の約0.81%）：<strong>${(4 * mult).toFixed(1)} g</strong></li>
+            <li>にんにく・生姜：各 <strong>${(5 * mult).toFixed(1)} g</strong></li>
+            <li>コリアンダー・クミン・ターメリック：各 <strong>${(1 * mult).toFixed(1)} g</strong></li>
+            <li>カイエンペッパー：<strong>${cay.toFixed(1)} g</strong> ／ パプリカパウダー：<strong>${pap.toFixed(1)} g</strong></li>
+            <li>ガラムマサラ：<strong>${(2 * mult).toFixed(1)} g</strong></li>
+            <li>サラダ油：<strong>${(15 * mult).toFixed(0)} g</strong> ／ 玉ねぎ：<strong>${(120 * mult).toFixed(0)} g</strong> ／ トマト：<strong>${(80 * mult).toFixed(0)} g</strong> ／ 水：<strong>${(100 * mult).toFixed(0)} cc</strong></li>
+          </ul>`;
+      } else if (key === 'eric_masala') {
+        const mult = val / 40;
+        html = `<strong>稲田流 自家製ガラムマサラ（総量 ${val}g）</strong>
+          <ul class="list-clean">
+            <li>クミンシード：<strong>${(8 * mult).toFixed(1)} g</strong></li>
+            <li>コリアンダーシード：<strong>${(8 * mult).toFixed(1)} g</strong></li>
+            <li>黒こしょう粒：<strong>${(8 * mult).toFixed(1)} g</strong></li>
+            <li>カルダモンホール：<strong>${(8 * mult).toFixed(1)} g</strong></li>
+            <li>シナモンスティック：<strong>${(4 * mult).toFixed(1)} g</strong></li>
+            <li>クローブホール：<strong>${(4 * mult).toFixed(1)} g</strong></li>
+          </ul>
+          <p class="muted" style="margin:8px 0 0;">※冷たいフライパンで中火乾煎り（湿気飛ばし）し、粗熱を取ってから電動ミルで粉砕します。</p>`;
+      } else if (key === 'okura') {
+        const mult = val / 4;
+        html = `<strong>オークラ東京 伝統のフレンチトースト（${val}人前）</strong>
+          <ul class="list-clean">
+            <li>食パン（4枚切り・厚さ約4cm・耳なし）：<strong>${val} 切れ</strong></li>
+            <li>卵：<strong>${(6 * mult).toFixed(1)} 個</strong></li>
+            <li>牛乳：<strong>${(370 * mult).toFixed(0)} cc</strong></li>
+            <li>砂糖：<strong>${(62 * mult).toFixed(1)} g</strong></li>
+            <li>バニラエッセンス・バター・サラダ油：各少々</li>
+          </ul>
+          <p class="muted" style="margin:8px 0 0;">※卵液はザルで漉し、冷蔵庫で片面約12時間ずつ計24時間浸漬後、蓋付き弱火で4面計約15分蒸し焼きにします。</p>`;
+      }
+      out.innerHTML = html;
+    }
+
+    $('scaler-recipe').addEventListener('change', setupScalerOptions);
+    $('scaler-factor').addEventListener('input', renderScaler);
+    $('scaler-sub').addEventListener('change', renderScaler);
+    setupScalerOptions();
+
+    // === タブ2：温度臨界点マップ ===
+    function updateTempMap(t) {
+      $('temp-slider-val').textContent = `${t} ℃`;
+      const out = $('temp-map-output');
+      const notes = [];
+      let cls = 'status-box';
+
+      if (t < 50) {
+        notes.push('45〜49℃：食中毒菌が増殖しやすい危険温度帯を含みます。保存や長時間放置は避けてください。');
+        cls = 'status-box status-warn';
+      } else if (t >= 50 && t < 57) {
+        notes.push('50〜55℃：筋原線維タンパク質「ミオシン」の変性が開始します。');
+        notes.push('注意：63℃未満のため、低温調理の殺菌基準としては不十分です。');
+        cls = 'status-box status-warn';
+      } else if (t >= 57 && t < 63) {
+        notes.push('57〜60℃：塊肉ローストビーフの理想芯温帯。肉汁を閉じ込め均一なロゼ色になります（加熱後はアルミホイルで15〜20分休ませます）。');
+        notes.push('61℃（24〜48h）は低温長時間軟化の温度例ですが、安全殺菌を兼ねる基準は63℃・30分以上（または65℃・24h）です。');
+      } else if (t >= 63 && t < 65) {
+        notes.push('63℃（30分間以上保持）：内閣府食品安全委員会知見に基づく低温調理の安全殺菌基準。鶏むね肉や豚ロースのパサつきを防ぎつつ安全性を担保できます。');
+        cls = 'status-box status-ok';
+      } else if (t >= 65 && t <= 70) {
+        notes.push('65〜70℃：アクチン変性およびコラーゲン収縮が始まり、急激な離水（パサつき）が加速する境界帯です。');
+        notes.push('同時にコラーゲンのゼラチン化も進行（70℃・30分で80%、90分で97%のデータあり）。炊飯器保温（約65〜70℃）での低温代替にも該当します。');
+        cls = 'status-box status-warn';
+      } else if (t > 70 && t < 75) {
+        notes.push('70℃（3分間以上）：一般加熱の安全基準（70〜80℃はチャーハン弱火メソッドで卵の水分が急速蒸発する狙い温度帯／干し椎茸グアニル酸は60〜80℃維持で増加）。');
+      } else if (t >= 75 && t < 100) {
+        notes.push('75℃（1分間以上）：ひき肉・ハンバーグ（牛肉100%含む）や豚肉の通常調理における絶対必須の中心温度基準です。');
+        if (t >= 80 && t <= 90) {
+          notes.push('80〜90℃：蓋付き鍋を入れて低温長時間軟化を代替するオーブン設定温度帯です。');
+        }
+        cls = 'status-box status-ok';
+      } else if (t >= 100 && t < 120) {
+        notes.push('100℃（水の沸点）：茹で・蒸し等の水分環境ではメイラード反応はほとんど起きません。');
+        notes.push('100〜120℃：粒が細かく焦げやすいパウダースパイスを油に馴染ませる適正温度帯です（焦げ防止で100℃以下推奨派もあり）。');
+        if (t >= 118) {
+          notes.push('118〜120℃：圧力鍋内部の沸点帯。15分加圧＋20分自然放置で約90%のコラーゲンをゼラチン化できます。');
+        }
+      } else if (t >= 120 && t < 140) {
+        notes.push('120〜139℃：水の沸点を超えた油・乾熱帯。140℃に近づくとメイラード反応やKFC第2段階揚げ（140℃・12分30秒）の領域に入ります。');
+      } else if (t >= 140 && t <= 165) {
+        notes.push('140〜165℃：メイラード反応（糖＋アミノ酸）が活発化し、香ばしさと褐色を生む温度帯です。');
+        if (t <= 160) {
+          notes.push('140〜160℃：ホールスパイスの脂溶性香気成分を油へ移すテンパリング適温帯です。');
+        }
+        if (t === 140 || t === 145) {
+          notes.push('KFC風安全揚げ：140℃（12分30秒揚げ／オーブン10分仕上げ）、145℃（第3段階1分30秒）。');
+        }
+        cls = 'status-box status-ok';
+      } else if (t > 165 && t <= 180) {
+        notes.push('160〜170℃以上：カラメル化反応（糖のみの加熱反応）が進行し、独特の甘みと苦みを生みます。');
+        notes.push('180℃：KFC風安全揚げの第1段階（180〜185℃・1分で衣固定）およびMr. CHEESECAKE前半湯せん焼き（180℃・25分）。');
+      } else if (t > 180 && t <= 200) {
+        notes.push('180℃超（揮発・焦げ危険域）：香気成分が油に溶け込む前に空中へ飛散し、焦げ・苦みが発生します（クミナールは100〜150℃でも十分揮発）。');
+        cls = 'status-box status-warn';
+      } else {
+        notes.push('200℃超：全鍋素材共通の揚げ油上限（200℃）を超えています！スパイスも焦げ・飛散が急速に進む危険域です（参考：クミナール沸点約235℃、サイゼリヤ風ドリアオーブン焼成250℃）。');
+        cls = 'status-box status-ng';
+      }
+
+      out.className = cls;
+      out.innerHTML = `<ul class="list-clean">${notes.map((n) => `<li>${n}</li>`).join('')}</ul>`;
+    }
+
+    $('temp-slider').addEventListener('input', (e) => {
+      updateTempMap(Number(e.target.value));
+    });
+
+    document.querySelectorAll('#temp-presets .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#temp-presets .pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const t = Number(btn.dataset.temp);
+        $('temp-slider').value = t;
+        updateTempMap(t);
+      });
+    });
+    updateTempMap(63);
+
+    // === タブ2：名店調理タイマー ===
+    const TIMER_RECIPES = {
+      chahan: {
+        note: '1人前（150〜200g）・温かいご飯・あおらず火にかけたまま2分炒めるのが基本法則（こうせい校長弱火メソッドは70〜80℃狙い3分）。',
+        steps: [
+          { title: '基本・人長氏メソッド 炒め工程', meta: '約200℃・あおらず火にかけたまま', sec: 120, label: '2分00秒' },
+          { title: 'こうせい校長 弱火メソッド', meta: '70〜80℃狙い・弱火じっくり', sec: 180, label: '3分00秒' }
+        ]
+      },
+      tamahide: {
+        note: '卵の3/4を入れて縁が盛り上がるまでつつかず待ち、残り1/4を中心に入れてご飯へ滑らせ、蓋をして蒸らします。',
+        steps: [
+          { title: 'むね肉 鶏ガラスープ下煮', meta: '別鍋で弱火', sec: 480, label: '8分00秒' },
+          { title: '丼・蓋（またはラップ）余熱蒸らし（基本版）', meta: '火を止めて余熱蒸らし', sec: 180, label: '3分00秒' },
+          { title: '丼・蓋蒸らし（別番組版）', meta: '短縮版余熱蒸らし', sec: 60, label: '1分00秒' }
+        ]
+      },
+      sanpi: {
+        note: '「皮目7割・身3割」で焼き、タレ投入直前にフライパン底の鶏脂をペーパータオルで完全に拭き取るのが絶対条件です。',
+        steps: [
+          { title: '① 皮目焼成（動かさず押しつけ）', meta: '中火・皮目7割', sec: 300, label: '約5分00秒' },
+          { title: '② 身側焼成（上下を返して）', meta: '弱火〜中火', sec: 150, label: '2〜3分（目安2:30）' },
+          { title: '③ 脂拭き取り後・タレ煮からめ', meta: '中火〜弱火で照り出し', sec: 150, label: '2〜3分（目安2:30）' },
+          { title: '④ 火を止めて余熱休ませ', meta: '肉汁を落ち着かせる', sec: 150, label: '2〜3分（目安2:30）' }
+        ]
+      },
+      kfc: {
+        note: '家庭用圧力鍋は厳禁。通常開放鍋で3段階揚げし、金網を敷いた140℃オーブンで店舗の保温機（5分以上）のしっとり衣を再現します。',
+        steps: [
+          { title: '第1段階揚げ（衣の固定）', meta: '180℃（または185℃）', sec: 60, label: '1分00秒' },
+          { title: '第2段階揚げ（中心加熱・保湿）', meta: '140℃に下げてじっくり', sec: 750, label: '12分30秒' },
+          { title: '第3段階揚げ（仕上げ）', meta: '145℃に上げて', sec: 90, label: '1分30秒' },
+          { title: '第4段階オーブン仕上げ（保温庫再現）', meta: '140℃オーブン・天板に金網', sec: 600, label: '10分00秒' }
+        ]
+      },
+      cheesecake: {
+        note: '天板（またはバット）に高さ2〜3cmの熱湯を注いで湯せん焼きします。焼き上がり後は粗熱を取り冷蔵庫で4時間以上冷やします。',
+        steps: [
+          { title: '前半 湯せん焼き', meta: '予熱済みオーブン 180℃', sec: 1500, label: '25分00秒' },
+          { title: '後半 湯せん焼き（温度下げ）', meta: 'オーブン 150℃', sec: 1200, label: '20分00秒' }
+        ]
+      },
+      safety: {
+        note: '針式デジタル中心温度計で目標温度に達したことを確認してからタイマーを開始してください。',
+        steps: [
+          { title: '低温調理 安全殺菌保持（63℃）', meta: '中心温度 63℃以上を保持', sec: 1800, label: '30分00秒' },
+          { title: '一般加熱 安全確認（70℃）', meta: '中心温度 70℃以上', sec: 180, label: '3分00秒' },
+          { title: '挽き肉・豚肉 必須殺菌（75℃）', meta: '中心温度 75℃以上', sec: 60, label: '1分00秒' }
+        ]
+      }
+    };
+
+    let currentTimerKey = 'chahan';
+    let currentStepIdx = 0;
+    let timerRemaining = 120;
+    let timerInterval = null;
+
+    function formatClock(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function playBeep() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        [0, 0.25, 0.5].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 880;
+          gain.gain.setValueAtTime(0.15, ctx.currentTime + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + offset + 0.2);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + offset);
+          osc.stop(ctx.currentTime + offset + 0.2);
+        });
+      } catch (e) {
+        // ignore audio errors
+      }
+    }
+
+    function loadTimerStep(key, idx) {
+      stopTimer();
+      currentTimerKey = key;
+      currentStepIdx = idx;
+      const rec = TIMER_RECIPES[key];
+      const step = rec.steps[idx];
+      timerRemaining = step.sec;
+      $('timer-display').textContent = formatClock(timerRemaining);
+      $('timer-step-title').textContent = step.title;
+      $('timer-step-meta').textContent = `${step.meta} ／ 目安：${step.label}`;
+      $('timer-note').textContent = rec.note;
+
+      const list = $('timer-steps-list');
+      list.innerHTML = '';
+      rec.steps.forEach((st, i) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `step-btn ${i === idx ? 'active' : ''}`;
+        btn.innerHTML = `<span>${st.title}（${st.meta}）</span><span class="muted">${st.label}</span>`;
+        btn.addEventListener('click', () => loadTimerStep(key, i));
+        list.appendChild(btn);
+      });
+    }
+
+    document.querySelectorAll('#timer-recipe-pills .pill-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#timer-recipe-pills .pill-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        loadTimerStep(btn.dataset.recipe, 0);
+      });
+    });
+
+    $('timer-start-btn').addEventListener('click', () => {
+      if (timerInterval) return;
+      if (timerRemaining <= 0) {
+        timerRemaining = TIMER_RECIPES[currentTimerKey].steps[currentStepIdx].sec;
+      }
+      timerInterval = setInterval(() => {
+        if (timerRemaining > 0) {
+          timerRemaining -= 1;
+          $('timer-display').textContent = formatClock(timerRemaining);
+        }
+        if (timerRemaining <= 0) {
+          stopTimer();
+          playBeep();
+        }
+      }, 1000);
+    });
+
+    $('timer-pause-btn').addEventListener('click', stopTimer);
+    $('timer-reset-btn').addEventListener('click', () => loadTimerStep(currentTimerKey, currentStepIdx));
+    loadTimerStep('chahan', 0);
+
+    // === タブ3：5大失敗トラブル診断 ===
+    const DIAG_DATA = {
+      f1: {
+        title: '原因：浸透圧脱水（塩分2%以上で出水）と、大量投入による鍋温度100℃以下への低下',
+        fix: [
+          '必ず「1人前ずつ」炒めてフライパンの温度低下（蒸し焼き化）を防ぎます。',
+          '塩・醤油・オイスターソースなどの塩分は、火を止める直前の「最後の30秒」に投入します。',
+          '蓄熱性の高い鉄フライパン（熱伝導率比5倍・密度7.85g/cm³）を使うとさらに効果的です。'
+        ]
+      },
+      f2: {
+        title: '原因：冷たいご飯の潰れによる粘りと、フライパンをあおることによる温度急落',
+        fix: [
+          '温かいご飯を1人前（150〜200g）だけ使い、卵で米粒をコーティングします。',
+          '家庭コンロは火力が弱いため、フライパンは「あおらず」火にかけたまま2分間炒めます。',
+          '人長氏メソッド（一度火を止めて半熟オムレツ状の卵に温ご飯200g混合→2分炒め→酒小さじ1）や、こうせい校長メソッド（70〜80℃弱火3分＋砂糖ひとつまみ）も有効です。'
+        ]
+      },
+      f3: {
+        title: '原因：揮発性の高い香気成分が、180℃超の高温油や長時間の沸騰で空中へ飛散したため',
+        fix: [
+          'パウダースパイスは100〜120℃（または100℃以下）、ホールスパイスのテンパリングは140〜160℃で油に移します（180℃超は危険域）。',
+          '飯田商店式の再仕込み醤油など香り高いタレは鍋で沸かさず「食べる直前に丼へ直入れ」します。',
+          'チャーハンの醤油は空きスペースで強火に焼いて香ばしさだけを立てます。'
+        ]
+      },
+      f4: {
+        title: '原因：鶏皮から出た大量の油脂と、酒・みりん・醤油・水からなる水性のタレの反発',
+        fix: [
+          '賛否両論・笠原流の通り、タレを投入する直前にフライパン底の「余分な鶏脂をペーパータオルで完全に拭き取る」ことで一発解消します。',
+          'タレを2〜3分煮からめた後、火を止めて2〜3分休ませると肉汁も落ち着きます。'
+        ]
+      },
+      f5: {
+        title: '原因：65〜70℃超での急激な筋繊維収縮（離水）と、70℃未満・時間不足によるコラーゲン未分解',
+        fix: [
+          '厚手鍋を80〜90℃オーブンに入れるか、炊飯器保温機能（65〜70℃）で温度を保ちます。',
+          '圧力鍋（沸点118〜120℃）なら「15分加圧＋20分自然放置」で約90%ゼラチン化します（加圧しすぎのぼそぼそに注意）。',
+          '「肉を柔らかくする工程」と「一度冷まして味を染み込ませる工程」を分けて設計してください。'
+        ]
+      },
+      f6: {
+        title: '原因：食塩とスパイスの粒の大きさの不均一さ、および高温一気揚げによる乾燥',
+        fix: [
+          '小麦粉200gと混ぜる前に、食塩24.8gとスパイスミックス13gを「ミルサーで均一に粉砕」してください。',
+          '4時間以上のピックル液浸漬、牛乳80g＋卵白36gバッター液、3段階揚げ（180→140→145℃）＋140℃オーブン10分で店舗食感に近づきます。'
+        ]
+      },
+      f7: {
+        title: '原因：高級本みりんの使用や、器の深さ・手作りソースによるバランス崩れ',
+        fix: [
+          '家二郎では本みりんではなく「みりん風調味料」と安価な濃口醤油・味の素を選び、麺は太めパスタ/うどんを重曹大さじ1入り熱湯で茹でます。',
+          'サイゼリヤ風ドリアは市販ソースを活用し、「直径約16cmの浅い耐熱皿」にターメリックライス200gを薄く平らに敷いて250℃で焼きます。'
+        ]
+      }
+    };
+
+    function renderDiag() {
+      const d = DIAG_DATA[$('diag-select').value];
+      $('diag-output').innerHTML = `<strong>${d.title}</strong><ul class="list-clean">${d.fix.map((x) => `<li>${x}</li>`).join('')}</ul>`;
+    }
+    $('diag-select').addEventListener('change', renderDiag);
+    renderDiag();
+
+    // === タブ3：コンロ火力格差チェッカー ===
+    function renderStove() {
+      const homeKw = Number($('stove-select').value);
+      const minRatio = (23.3 / homeKw).toFixed(1);
+      const maxRatio = (46.5 / homeKw).toFixed(1);
+      const rows = [
+        { label: `ご自宅の選択コンロ（${homeKw.toFixed(2)}kW）`, kw: homeKw },
+        { label: '一般業務用ガスコンロ（約12,000〜15,000kcal/h ≒ 14.0〜17.4kW）', kw: 15.7 },
+        { label: '業務用中華レンジ 標準（23.3〜34.9kW）', kw: 29.1 },
+        { label: '業務用中華レンジ 最大級（46.5kW / 約40,000kcal/h）', kw: 46.5 }
+      ];
+
+      let html = '';
+      rows.forEach((r) => {
+        const pct = Math.min(100, (r.kw / 46.5) * 100).toFixed(1);
+        html += `<div class="bar-row">
+          <div class="bar-head"><span>${r.label}</span><span>${r.kw.toFixed(1)} kW</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+      });
+      html += `<div class="status-box status-warn">
+        <strong>業務用中華レンジとの火力差：約 ${minRatio}倍 〜 ${maxRatio}倍</strong>
+        <ul class="list-clean">
+          <li>炒め物やチャーハンは「1人前限定（ご飯150〜200g）」「温かいご飯」「フライパンをあおらない」「塩分は最後の30秒」で熱収支を合わせてください。</li>
+        </ul>
+      </div>`;
+      $('stove-output').innerHTML = html;
+    }
+    $('stove-select').addEventListener('change', renderStove);
+    renderStove();
+
+    // === タブ3：鍋4素材 ===
+    const PAN_DATA = [
+      {
+        name: 'ステンレス鋼（SUS304）',
+        ratio: 1,
+        density: '基準素材',
+        good: '煮込み・余熱調理（蓄熱性・保温性に優れる）',
+        care: '不動態皮膜でサビにくいが塩素イオン水の長期接触や取っ手隙間の水残り腐食に注意。アルミ等を挟んだ多層構造も多い。'
+      },
+      {
+        name: '軟鋼・鉄',
+        ratio: 5,
+        density: '密度 7.85g/cm³',
+        good: '町中華チャーハン・ステーキなど表面をカリッと焼く料理',
+        care: 'シーズニングと使用後の完全乾燥・薄油が基本。鉄製ほうろう引き（800〜900℃焼き付け）は耐酸性・保存可だが、鋼板製ほうろうは炒め物不可。'
+      },
+      {
+        name: 'アルミ合金（A5052P）',
+        ratio: 12,
+        density: '密度 2.68g/cm³（鉄・銅の約1/3）',
+        good: '軽量・速熱で火加減制御に優れる料理（麻婆豆腐の弱火⇄強火など）',
+        care: '酸・アルカリに弱くアルマイト加工で保護。内面フッ素樹脂塗膜加工フライパンは空だき厳禁。'
+      },
+      {
+        name: '銅（C1220P）',
+        ratio: 23,
+        density: '密度 8.9g/cm³',
+        good: 'だし巻き卵・オムレツ・パンケーキ・ソース作り（弱火でもムラなく熱が回る）',
+        care: '内面は錫・ステンレスライニングが一般的。消費者庁表示規程で銅製鍋は炒め物不可。全素材共通で揚げ油200℃超厳禁。'
+      }
+    ];
+
+    function renderPans() {
+      const bars = $('pan-bars');
+      const cards = $('pan-cards');
+      bars.innerHTML = '';
+      cards.innerHTML = '';
+      PAN_DATA.forEach((p) => {
+        const pct = Math.max(4, (p.ratio / 23) * 100).toFixed(1);
+        bars.innerHTML += `<div class="bar-row">
+          <div class="bar-head"><span>${p.name}</span><span>熱伝導率比 約${p.ratio}倍</span></div>
+          <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        </div>`;
+
+        cards.innerHTML += `<div class="item-card">
+          <span class="tag gold">熱伝導率比 ${p.ratio}倍</span>
+          <span class="tag">${p.density}</span>
+          <h4>${p.name}</h4>
+          <p style="margin:6px 0;"><strong>向き：</strong>${p.good}</p>
+          <p class="muted" style="margin:0;"><strong>手入れ・規定：</strong>${p.care}</p>
+        </div>`;
+      });
+    }
+    renderPans();
+
+    // === タブ4：14レシピ図鑑 ===
+    const RECIPES_DB = [
+      { type: 'official', starter: true, grade: '3級・入門', name: '人形町「玉ひで」元祖・親子丼', core: '砂糖不使用・割下黄金比「みりん：醤油：水（または昆布だし）＝2：1：2」', numbers: '割下約500ml＝みりん200・醤油100・水200／1人前：もも40g(5切)・むね32g(4切)・LL卵2個・白米210g・割下80ml', tip: 'ももは割下で色づく程度、むねは鶏ガラスープ弱火8分。卵は白身が箸でつまめる程度に溶き、3/4→縁が盛り上がってから1/4投入、蓋をして3分（別版1分）蒸らす。' },
+      { type: 'official', starter: false, grade: '2級', name: '赤坂「四川飯店」陳建一・陳建太郎 麻婆豆腐', core: '「豆腐の塩ゆで」「ひき肉と醤の分離炒め」「2段階火加減のとろみ付け」', numbers: '陳建一版(4人前)：木綿400g・豚ひき100g・甜麺醤大1・豆板醤大1・豆豉醤小1・スープ150ml・水溶き片栗粉大2.5〜3／陳建太郎版：冷蔵5日肉みそから80g', tip: '豆腐は塩湯で軽くゆでて直前水切り。ひき肉の油が澄んだら火を止めて醤を加え赤い油を出す。水溶き片栗粉は弱火で混ぜ、とろみ決定後に強火で定着。' },
+      { type: 'official', starter: false, grade: '2級', name: '南インド料理「エリックサウス」20分チキンカレー', core: 'あめ色玉ねぎ完全省略・塩分0.81%・4種同量シンプルパウダー', numbers: '2食分：鶏もも160g・塩4g(約0.81%)・にんにく5g・生姜5g・コリアンダー/クミン/カイエン/ターメリック各1g・ガラムマサラ2g・玉ねぎ120g(5分炒め)・トマト80g・水100cc', tip: '弱火10〜15分煮込みで完成。中辛はカイエン半量をパプリカへ置換。自家製ガラムマサラ(40g)はクミン・コリアンダー・黒こしょう・カルダモン各8g＋シナモン・クローブ各4gを乾煎り粉砕。' },
+      { type: 'official', starter: true, grade: '3級・入門', name: 'オークラ東京『オーキッド』伝統のフレンチトースト', core: 'リッチ卵液・24時間浸漬・蓋付き弱火蒸し焼きによるオーブン代替', numbers: '4人前：4枚切り(約4cm厚・耳なし)4切・卵6個・牛乳370cc・砂糖62g・バニラエッセンス少々', tip: '卵液はザルで漉すと滑らか。冷蔵庫で片面12時間ずつ計24時間浸し、弱火で蓋をして4面計約15分（片面6〜7分半目安）蒸し焼き。できたてを食べる。' },
+      { type: 'official', starter: false, grade: '3級', name: '「Mr. CHEESECAKE」田村浩二シェフ公式', core: '湯せん生地温めによる焼成短縮・トンカ豆＆バニラ煮出し・2段階湯せん焼き', numbers: '22cmパウンド型：クリームチーズ200g・グラニュー糖100g・サワークリーム180g・ギリシャヨーグルト50g・生クリーム100g・卵2個・コーンスターチ20g・レモン果汁9g・ホワイトチョコ50g・トンカ豆1/2・バニラ1/4', tip: '必ずこし器で漉してから型へ流す。天板に熱湯高さ2〜3cmを張り、180℃で25分→150℃で20分湯せん焼きし、冷蔵庫で4時間以上冷やす。' },
+      { type: 'official', starter: false, grade: '3級', name: '神保町「ボンディ」欧風チキンカレー', core: 'フルーツ・乳製品・ブイヨン野菜のミキサー完全粉砕＋市販ルウ3種ブレンド', numbers: '4人分：鶏もも600g・ブイヨン20分（水500cc＋香味野菜＋じゃがいも5個等）・トマト1・リンゴ1・バナナ1・桃缶2・牛乳100cc・バター100g・赤ワイン100cc・生クリーム100cc・甘/中/辛ルウ3種', tip: 'ミキサーで滑らかなソース状にするのが必須。付け合わせに蒸しジャガイモとバター、ライスにたっぷりのバターとチーズを散らして店舗体験を再現。' },
+      { type: 'official', starter: false, grade: '3級', name: '日本橋「たいめいけん」王道オムライス', core: '卵のザル漉し・ケチャップ先煮詰め酸味飛ばし・45度傾けトントン成形', numbers: '2人分：ご飯200g・玉ねぎ1/2・ハム2枚・ケチャップ大4・卵6個（1人3個）・バター（炒め大1＋小1・卵1人分大1）', tip: '1人分ずつ卵3個を時計回りに勢いよくかき混ぜ、外側に膜ができ半熟になったら中央にライスを置き45度に傾けて柄の下1/3をトントン叩き1回転。' },
+      { type: 'official', starter: true, grade: '3級・入門', name: '恵比寿「賛否両論」笠原流・鶏の照り焼き', core: '厚み均一化・皮目7割焼成・タレ投入直前の鶏脂完全拭き取り・余熱休ませ', numbers: '1枚分：鶏もも250g・小麦粉適量・サラダ油大1・タレ（酒/みりん/しょうゆ/水 各大2＋砂糖大1/2〜1）', tip: '皮目を中火約5分→返して2〜3分後、必ず底の鶏脂をペーパータオルで完全に拭き取ってからタレを2〜3分煮からめ、火を止めて2〜3分休ませる。' },
+      { type: 'official', starter: false, grade: '3級', name: '湯河原「らぁ麺 飯田商店」家庭アップグレード醤油ラーメン', core: '鶏もも肉は必ず水から・再仕込み醤油は沸かさず丼へ直入れ', numbers: '1人前：マルちゃん正麺醤油1袋・水500cc・鶏もも150g・再仕込み醤油15cc・白ネギみじん・九条ネギ笹切り', tip: '麺は長めの約4分茹で。有志自作知見ではアサリを白ワイン200ccで煮詰めた汁50cc＋生醤油100cc＋丸大豆醤油100cc＋塩大1も知られる。' },
+      { type: 'chain', starter: false, grade: '2級', name: '吉野家風・牛丼', core: '清酒では代用しにくい「白ワイン」の酸味・果実香 ＋ 米国産牛バラ薄切り', numbers: '笠原流(3〜4人前)：牛400g・水600・酒60・みりん100・濃口100・薄口50・砂糖大2・白ワイン40ml・生姜10g・昆布3g ／ 外食検証派(2人前)：白ワイン大4・りんごジュース大4・ダシダ活用', tip: '笠原流は熱湯くぐらせ後に弱火10分×2回煮て一度冷まし味を含める。外食検証派は煮汁沸騰後に肉を入れ約5分仕上げ。' },
+      { type: 'chain', starter: false, grade: '1級', name: 'ケンタッキー「オリジナルチキン」風', core: '圧力鍋厳禁の安全代替「3段階揚げ＋140℃オーブン仕上げ」とミルサー粉砕', numbers: '鶏1kg：ピックル液(塩4・味の素2・重曹6.1・クエン酸4.7g)4h＋／5回分スパイス67.4g(1回13g)＋塩24.8g(ミルサー粉砕)＋小麦粉200g／バッター牛乳80g＋卵白36g', tip: '180〜185℃ 1分 → 140℃ 12分30秒 → 145℃ 1分30秒 → 140℃オーブン10分（金網）で店舗保温機5分以上のしっとり衣を再現。' },
+      { type: 'chain', starter: false, grade: '2級', name: 'ラーメン二郎風「家二郎」', core: '本みりん不可「みりん風調味料」カエシ ＋ 重曹茹でによるパスタ/うどんの中華麺化', numbers: 'カエシ：醤油3〜4：みりん風1（例：醤油300・みりん風100・味の素大3）／スープ塩分1.5〜2.5%／味付けアブラ：脂60〜80cc＋漬けダレ15cc＋味の素', tip: '豚バラ＋鶏ガラは10〜15分下茹で洗い後に煮込み、1〜1.5時間で豚を取り出し乳化（炊飯器法なら醤油は2回目早炊き）。太め麺は重曹大1入り熱湯で茹でる。' },
+      { type: 'chain', starter: false, grade: '2級', name: '天下一品「こってり」風', core: '乳化白湯（鶏油・ゼラチン質）× 完全粉砕ベジポタペーストの二層融合', numbers: '2025年改訂版6人前野菜ペースト(90分煮込み撹拌)：じゃがいも180g・キャベツ100g・玉ねぎ100g・マッシュルーム80g・にんじん50g・にんにく10g・生姜10g＋鶏豚白湯(約4h)', tip: 'でんぷんだけではシチュー様になるためハンドブレンダー／ミキサーが必須。手軽版は鶏皮(手羽元)200〜300g＋じゃがいも中2個(約250g)＋香味野菜を撹拌。' },
+      { type: 'chain', starter: false, grade: '2級', name: 'サイゼリヤ「ミラノ風ドリア」風', core: '市販ソースの合理的活用 ＋ 直径約16cm浅皿薄敷きの物理', numbers: '1人前(稲垣氏版)：ターメリックライス200g・粉チーズ大2・牛乳少々で緩めた市販ホワイトソース大4・市販ミートソース大1.5', tip: '深皿だとご飯過多になる。重ね順は「ライス→粉チーズ半量→ホワイトソース→中央ミートソース→残り粉チーズ」、250℃予熱オーブンで約7分前後焼成。' }
+    ];
+
+    function renderRecipes() {
+      const filter = $('recipe-filter').value;
+      const kw = $('recipe-search').value.trim().toLowerCase();
+      const grid = $('recipes-grid');
+      grid.innerHTML = '';
+
+      const filtered = RECIPES_DB.filter((r) => {
+        if (filter === 'official' && r.type !== 'official') return false;
+        if (filter === 'chain' && r.type !== 'chain') return false;
+        if (filter === 'starter' && !r.starter) return false;
+        if (kw) {
+          const blob = `${r.name} ${r.core} ${r.numbers} ${r.tip}`.toLowerCase();
+          if (!blob.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="muted">条件に一致するレシピが見つかりませんでした。</p>';
+        return;
+      }
+
+      filtered.forEach((r) => {
+        const typeLabel = r.type === 'official' ? '公式公開レシピ' : '検証再現レシピ';
+        const starterTag = r.starter ? '<span class="tag gold">入門おすすめ</span>' : '';
+        grid.innerHTML += `<div class="item-card">
+          <div>
+            <span class="tag">${typeLabel}</span>
+            <span class="tag">${r.grade}</span>
+            ${starterTag}
+          </div>
+          <h4>${r.name}</h4>
+          <p style="margin:6px 0;"><strong>核心：</strong>${r.core}</p>
+          <p style="margin:6px 0; font-size:0.9rem;"><strong>配合数値：</strong>${r.numbers}</p>
+          <p class="muted" style="margin:0;"><strong>勘所：</strong>${r.tip}</p>
+        </div>`;
+      });
+    }
+
+    $('recipe-filter').addEventListener('change', renderRecipes);
+    $('recipe-search').addEventListener('input', renderRecipes);
+    renderRecipes();
+
+    // === タブ4：実技課題チェックリスト ===
+    const CHECK_ITEMS = [
+      { id: 'c_s1', label: '【入門1】人形町「玉ひで」の親子丼（割下2：1：2／2段階卵入れ／蓋3分蒸らし）' },
+      { id: 'c_s2', label: '【入門2】恵比寿「賛否両論」鶏の照り焼き（厚み均一／皮目7割／鶏脂拭き取り／余熱休ませ）' },
+      { id: 'c_s3', label: '【入門3】オークラ東京 フレンチトースト（24時間浸漬／蓋付き弱火4面計15分蒸し焼き）' },
+      { id: 'c_g3', label: '【3級実技課題】玉ひで式ふわとろ親子丼 または 賛否両論式・鶏の照り焼きを基準通り制作した' },
+      { id: 'c_g2', label: '【2級実技課題】四川飯店式・麻婆豆腐 または エリックサウス式・20分スパイシーチキンカレーを制作した' },
+      { id: 'c_g1a', label: '【1級実技課題①】3段階油温揚げ（180→140→145℃）＋140℃オーブン仕上げで「安全なKFC風フライドチキン」を制作した' },
+      { id: 'c_g1b', label: '【1級実技課題②】任意の外食・市販メニュー1品に対し「塩分0.8%・旨味相乗・温度帯設計」に基づく家庭再現レシピ書を作成した' }
+    ];
+    const CHECK_STORAGE_KEY = 'meiten_keishosha_checklist_v1';
+
+    function loadChecklist() {
+      try {
+        const raw = localStorage.getItem(CHECK_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function renderChecklist() {
+      const saved = loadChecklist();
+      const box = $('checklist-container');
+      box.innerHTML = '';
+      CHECK_ITEMS.forEach((item) => {
+        const checked = Boolean(saved[item.id]);
+        const label = document.createElement('label');
+        label.className = `check-row ${checked ? 'done' : ''}`;
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = checked;
+        cb.addEventListener('change', () => {
+          const next = loadChecklist();
+          next[item.id] = cb.checked;
+          try {
+            localStorage.setItem(CHECK_STORAGE_KEY, JSON.stringify(next));
+          } catch (e) {
+            // ignore
+          }
+          label.classList.toggle('done', cb.checked);
+        });
+        const span = document.createElement('span');
+        span.textContent = item.label;
+        label.appendChild(cb);
+        label.appendChild(span);
+        box.appendChild(label);
+      });
+    }
+
+    $('reset-checklist-btn').addEventListener('click', () => {
+      try {
+        localStorage.removeItem(CHECK_STORAGE_KEY);
+      } catch (e) {
+        // ignore
+      }
+      renderChecklist();
+    });
+    renderChecklist();
+  </script>
+</body>
+</html>
